@@ -17,7 +17,7 @@ Avant de commencer, assurez-vous d'avoir :
 
 Vous pouvez faire ce projet seul ou par groupe de 2 à 4 étudiants. Chaque groupe doit forker ce dépot et pousser son travail sur le fork.
 
-> [!IMOPORTANT]
+> [!IMPORTANT]
 > N'oubliez pas de créer un fichier AUTHORS, qui comprend les noms et prénoms de tous les membres du groupe.
 
 ## Méthodologie
