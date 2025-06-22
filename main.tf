@@ -23,6 +23,7 @@ variable "gcp_project_id" {
 # Nom du bucket (doit être unique au monde, utilisé comme nom de domaine potentiel)
 variable "website_bucket_name" {
   description = "Nom du bucket de stockage pour notre site web statique"
+  default = "www.mon-site-dans-les-nuages-touhami.com"
   type        = string
 }
 

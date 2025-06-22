@@ -1,33 +1,64 @@
-# Projet Cloud Computing
+# Projet Cloud Computing – Hébergement d’un site statique avec Terraform & GCP
 
-## Contexte
+## Structure du projet
 
-Vous disposez d'un exemple de site web statique simple (`index.html`, `style.css`, `script.js` et un dossier `images/`). Votre tâche est de créer l'infrastructure nécessaire sur GCP pour héberger ce site en utilisant Terraform.
+├── site/
+│ ├── index.html
+│ ├── styles.css
+│ ├── script.js
+│ └── images/
+│ ├── banner_placeholder.jpg
+│ ├── gallery_placeholder_1.webp
+│ └── logo_placeholder.png
+├── main.tf
+├── AUTHORS
+└── README.md
 
-## Prérequis
+## Auteurs
 
-Avant de commencer, assurez-vous d'avoir :
+- **Touhami BOUGHRARA**
 
-1. **Un compte Google Cloud Platform (GCP)** : Avec des crédits actifs ou un accès à un projet GCP existant.
-2. **Google Cloud SDK (gcloud CLI)** : Installé et configuré sur votre machine. Authentifiez-vous avec `gcloud auth login` et `gcloud auth application-default login`. Configurez votre projet par défaut avec `gcloud config set project VOTRE_ID_PROJET`.
-3. **Terraform** : Installé sur votre machine (version 1.0.0 ou ultérieure recommandée).
-4. **Les fichiers du site statique** : Le dossier contenant `index.html`, `style.css`, `script.js`, et le sous-dossier `images/` (initialement vide ou avec des exemples de placeholders).
+## Objectif
 
-## Organisation
+Déployer un site web statique sur **Google Cloud Storage (GCS)**, à l’aide de **Terraform**, et le rendre publiquement accessible via HTTPS.
 
-Vous pouvez faire ce projet seul ou par groupe de 2 à 4 étudiants. Chaque groupe doit forker ce dépot et pousser son travail sur le fork.
+## Fonctionnalités réalisées
 
-> [!IMPORTANT]
-> N'oubliez pas de créer un fichier AUTHORS, qui comprend les noms et prénoms de tous les membres du groupe.
+- Infrastructure as Code avec Terraform
+- Bucket GCS configuré pour hébergement statique
+- Upload automatique des fichiers HTML/CSS/JS/images
+- Accès public configuré (IAM + uniform access)
+- URL HTTPS publique fonctionnelle
 
-## Méthodologie
+## Instructions de déploiement
 
-Vous etes libres quant aux ressources GCP à utiliser pour réaliser ce projet.
+1. Ouvrir Cloud Shell ou votre terminal local avec gcloud configuré
 
-## Ressources utiles
+2. Cloner ou télécharger le dépôt sur votre machine ou dans Cloud Shell :
+```bash
+   git clone <lien-du-repo> && cd <nom-du-dossier>t
+```
+3. Lancer l'initialisation Terraform :
+```bash
+    terraform init
+```
+4. Appliquer le déploiement :
+```bash
+    terraform apply -auto-approve -var="gcp_project_id=VOTRE_PROJECT_ID"
+```
+5. dans la console le site est accésible via cette ligne ex :
 
-- **Documentation Terraform Provider Google Cloud** : [https://registry.terraform.io/providers/hashicorp/google/latest/docs](https://registry.terraform.io/providers/hashicorp/google/latest/docs)
-- **Hébergement de sites web statiques sur Cloud Storage** : [https://cloud.google.com/storage/docs/hosting-static-website](https://cloud.google.com/storage/docs/hosting-static-website)
-- **Ressource `google_storage_bucket`** : [https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket)
-- **Ressource `google_storage_bucket_object`** : [https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_object](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_object)
-- **Ressource `google_storage_bucket_iam_member`** : [https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_iam](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket_iam)
+Outputs:
+
+site_url = "http://storage.googleapis.com/qwiklabs-gcp-03-370dd32ee534-static-site/index.html"
+
+## Remarques techniques
+
+    Terraform >= 1.0 requis
+
+    Provider Google >= v5.0
+
+    Le nom du bucket est fixé par la variable website_bucket_name dans main.tf
+
+    force_destroy = true permet de supprimer le bucket même si des fichiers sont présents
+
